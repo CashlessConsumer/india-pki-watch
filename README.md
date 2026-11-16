@@ -50,8 +50,9 @@ Track **document-signing trust anchors** for papers citizens rely on: eAadhaar P
 
 What lives here (`docsign/`, `govt-apps/`):
 
-- `govt-apps/digilocker-android/2026-10-30/` — **13 endpoint-pin certs shipped inside the DigiLocker Android app** (com.digilocker.android, APKPure, fetched 2026-10-30). 20 unique certs: apisetu.gov.in, digilocker.gov.in, digitallocker.gov.in, dl6.in, ndma.gov.in pins **with full chains embedded in the PKCS#7 blobs** — including self-signed `emSign Root CA - G1` and `emSign Root TLS CA - G1`. Three certs are **byte-identical to the emSign repository corpus** (sha256-matched): EM DV TLS CA - G2A-1, emSign Root CA - G1, cross-signed emSign Root TLS CA - G1. This is hard evidence that India's flagship documents app pins eMudhra/emSign chains for its API traffic.
-- Check: `bash scripts/check_digilocker.sh` — re-fetches the xapk and diffs every pin hash against the snapshot (PIN ADDED/CHANGED/REMOVED).
+- `govt-apps/digilocker-android/2026-10-30/` — initial baseline: **13 endpoint-pin resources** shipped inside the DigiLocker Android app (com.digilocker.android, APKPure, fetched 2026-10-30). 20 unique certs: apisetu.gov.in, digilocker.gov.in, digitallocker.gov.in, dl6.in, ndma.gov.in pins **with full chains embedded in the PKCS#7 blobs** — including self-signed `emSign Root CA - G1` and `emSign Root TLS CA - G1`. Three certs are **byte-identical to the emSign repository corpus** (sha256-matched): EM DV TLS CA - G2A-1, emSign Root CA - G1, cross-signed emSign Root TLS CA - G1. This is hard evidence that India's flagship documents app embeds eMudhra/emSign chains for its API traffic.
+- Latest checked snapshot: `govt-apps/digilocker-android/2026-11-16-app-v9.5.2/` — 15 resources, including two newly added API Setu bundles (emSign and Sectigo paths). No prior resource changed or was removed; details and certificate fingerprints are in `notes/2026-11-16-digilocker-android.md`.
+- Check: `bash scripts/check_digilocker.sh` — re-fetches the xapk and diffs every pin hash against the latest snapshot (PIN ADDED/CHANGED/REMOVED).
 
 Why endpoint pins matter here: a pin swap is how a silent trust change would ship to every DigiLocker user. Diffing pins per app version catches it.
 
